@@ -48,7 +48,7 @@ USE TPM_GEN         ,ONLY : LENABLED, NOUT,NDEF_RESOL
 USE TPM_DISTR       ,ONLY : D,NPRTRV
 USE TPM_GEOMETRY    ,ONLY : G
 USE TPM_FIELDS      ,ONLY : F
-USE TPM_FFTW        ,ONLY : DESTROY_PLANS_FFTW
+USE TPM_FFTW        ,ONLY : DESTROY_PLANS_FFTW, EXPORT_FFTW_WISDOM
 USE TPM_FLT         ,ONLY : S
 USE TPM_CTL         ,ONLY : C
 USE SEEFMM_MIX      ,ONLY : FREE_SEEFMM
@@ -169,6 +169,9 @@ ELSE
 
   LENABLED(KRESOL)=.FALSE.
   NDEF_RESOL = COUNT(LENABLED)
+  ! Export only once the last resolution is removed. The exporter checks measure mode.
+  IF (NDEF_RESOL == 0) CALL EXPORT_FFTW_WISDOM
+
   ! Do not stay on a disabled resolution
   DO JRESOL=1,SIZE(LENABLED)
     IF (LENABLED(JRESOL)) THEN
