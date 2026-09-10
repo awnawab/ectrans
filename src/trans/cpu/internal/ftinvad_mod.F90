@@ -10,7 +10,7 @@
 
 MODULE FTINVAD_MOD
 CONTAINS
-SUBROUTINE FTINVAD(PREEL,KFIELDS,KGL)
+SUBROUTINE FTINVAD(PREEL,KFIELDS,KGL,KPLAN)
 
 
 !**** *FTINVAD - Inverse Fourier transform - adjoint
@@ -24,6 +24,8 @@ SUBROUTINE FTINVAD(PREEL,KFIELDS,KGL)
 
 !        Explicit arguments :  PREEL   - Fourier/grid-point array
 !        --------------------  KFIELDS - number of fields
+!                              KGL     - latitude index
+!                              KPLAN   - optional pre-resolved FFTW plan
 
 !     Method.
 !     -------
@@ -45,7 +47,8 @@ SUBROUTINE FTINVAD(PREEL,KFIELDS,KGL)
 !        R. El Khatib  08-Jun-2023 LALL_FFTW for better flexibility
 !     ------------------------------------------------------------------
 
-USE PARKIND1  ,ONLY : JPIM, JPIB, JPRB
+USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_PTR
+USE PARKIND1  ,ONLY : JPIM, JPRB
 
 USE TPM_DISTR       ,ONLY : D, MYSETW
 USE TPM_DIM         ,ONLY : R
@@ -58,6 +61,7 @@ IMPLICIT NONE
 
 INTEGER(KIND=JPIM),INTENT(IN) :: KFIELDS,KGL
 REAL(KIND=JPRB), INTENT(OUT)  :: PREEL(:,:)
+TYPE(C_PTR),INTENT(IN), OPTIONAL :: KPLAN
 
 INTEGER(KIND=JPIM) :: IGLG,IST,ILEN,JJ,JF,ILOEN
 INTEGER(KIND=JPIM) :: IOFF,IRLEN,ICLEN,ITYPE
@@ -80,7 +84,11 @@ DO JJ=1,ILOEN
   ENDDO
 ENDDO
 
-CALL EXEC_FFTW(ITYPE,IRLEN,ICLEN,IOFF,KFIELDS,TW%LALL_FFTW,PREEL)
+IF (PRESENT(KPLAN)) THEN
+  CALL EXEC_FFTW(ITYPE,IRLEN,ICLEN,IOFF,KFIELDS,TW%LALL_FFTW,PREEL,KPLAN)
+ELSE
+  CALL EXEC_FFTW(ITYPE,IRLEN,ICLEN,IOFF,KFIELDS,TW%LALL_FFTW,PREEL)
+ENDIF
 
 DO JJ=1,ILEN
   DO JF=1,KFIELDS
