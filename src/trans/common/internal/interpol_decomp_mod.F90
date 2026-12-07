@@ -61,8 +61,8 @@ ENDDO
 ! diagonal. The running column-norm rank test can (through round-off, or Intel
 ! FTZ flushing a subnormal to 0) retain a column whose R diagonal R(i,i) is zero
 ! or negligible for some i<=KRANK. That makes the upper-triangular ZS singular
-! and the DTRSM below divide by (near-)zero -> SIGFPE / non-finite ID. 
-! This issue has been observed at 2559 with large NPRTRV. 
+! and the DTRSM below divide by (near-)zero -> SIGFPE / non-finite ID.
+! This issue has been observed at 2559 with large NPRTRV.
 ! Column-pivoted QR gives |R(1,1)|>=...>=|R(KRANK,KRANK)|, so drop the trailing
 ! columns from the first diagonal below EPSILON*|R(1,1)|. Legitimately-retained
 !diagonals are ~PEPS*|R(1,1)| >> EPSILON*|R(1,1)|, so well-conditioned blocks are

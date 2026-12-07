@@ -42,8 +42,8 @@ REAL(KIND=JPRB),POINTER :: PNONIM(:)  => NULL() ! Non-identety part of interpola
 REAL(KIND=JPRB),POINTER :: B(:,:)  => NULL()  ! Column skeleton matrix
 REAL(KIND=JPRD),POINTER :: DB(:,:)  => NULL()  ! Column skeleton matrix, as part of pre-computations only
 ! double-precision caches of PNONIM/B, used only by MULT_BUTM's
-! KWV==0 (zeroth wavenumber) forced-double-precision path. 
-! Computed/promoted once on first use as REAL(...,JPRD) promotion 
+! KWV==0 (zeroth wavenumber) forced-double-precision path.
+! Computed/promoted once on first use as REAL(...,JPRD) promotion
 REAL(KIND=JPRD),POINTER :: PNONIM_D(:,:) => NULL()
 REAL(KIND=JPRD),POINTER :: B_D(:,:)  => NULL()
 END TYPE NODE_TYPE
